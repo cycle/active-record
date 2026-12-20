@@ -31,9 +31,6 @@
     <ImpureStaticProperty>
       <code><![CDATA[self::$em]]></code>
     </ImpureStaticProperty>
-    <UnhandledMatchCondition>
-      <code><![CDATA[$mode]]></code>
-    </UnhandledMatchCondition>
   </file>
   <file src="src/Repository/ActiveRepository.php">
     <ArgumentTypeCoercion>
