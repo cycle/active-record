@@ -45,7 +45,7 @@
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.9",
         "buggregator/trap": "^1.20",
-        "cycle/testing": "^0.1.2",
+        "cycle/testing": "^1.0",
         "cycle/entity-behavior": "^1.8",
         "illuminate/support": "^12 || ^13",
         "llm/skills": "^1.20",
@@ -106,7 +106,7 @@
     "scripts": {
         "cs:diff": "php-cs-fixer fix --dry-run -v --diff --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
         "cs:fix": "php-cs-fixer fix -v --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
-        "db:down": "docker compose -f vendor/cycle/testing/resources/docker/compose.yaml down -v",
+        "db:down": "docker compose -f vendor/cycle/testing/resources/docker/compose.yaml --profile \"*\" down -v",
         "db:up": "docker compose -f vendor/cycle/testing/resources/docker/compose.yaml up -d --wait",
         "infect": [
             "Composer\\Config::disableProcessTimeout",
@@ -128,6 +128,10 @@
         "test": "testo",
         "test:unit": "testo --suite=Unit",
         "test:sqlite": "testo --suite=Feature/SQLite --suite=Acceptance/SQLite --suite=Regression/SQLite",
+        "test:mariadb": [
+            "@putenv DB_DRIVERS=mariadb",
+            "testo --suite=Feature/MariaDB --suite=Acceptance/MariaDB --suite=Regression/MariaDB"
+        ],
         "test:mysql": "testo --suite=Feature/MySQL --suite=Acceptance/MySQL --suite=Regression/MySQL",
         "test:postgres": "testo --suite=Feature/Postgres --suite=Acceptance/Postgres --suite=Regression/Postgres",
         "test:sqlserver": "testo --suite=Feature/SQLServer --suite=Acceptance/SQLServer --suite=Regression/SQLServer",
