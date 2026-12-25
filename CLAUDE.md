@@ -21,7 +21,7 @@ The essentials:
 - **Unit** — `tests/Unit/` (namespace `Cycle\Tests\Unit\`). No database server. Where an ORM or a
   `DatabaseManager` is only needed as an object, use `Cycle\Testing\ORM\Memory::orm()` /
   `Cycle\Testing\Database\Memory::manager()`.
-- **Acceptance/<Driver>** — one suite per driver (SQLite, MySQL, Postgres, SQLServer) over
+- **Acceptance/<Driver>** — one suite per driver (SQLite, MySQL, Postgres, SQLServer; MariaDB opt-in) over
   `tests/Acceptance/Common/`, plus `tests/Acceptance/<Driver>/` for driver-only tests. The scenarios live
   in `Acceptance/Common/ActiveRecordTest`; a new scenario is usually a new method there and runs on every
   driver. Exclude a driver with `#[ExceptDriver]` / `#[OnlyDriver]`.
@@ -67,6 +67,7 @@ composer test:unit       # Unit suite
 composer test:sqlite     # SQLite suites (in-memory, no docker)
 composer db:up           # start MySQL, Postgres, SQL Server from the cycle/testing compose file
 composer test:mysql      # MySQL suites (also test:postgres, test:sqlserver)
+composer db:up -- mariadb # MariaDB is opt-in; then composer test:mariadb
 composer db:down
 composer test:cc         # SQLite + Unit with coverage; writes runtime/clover.xml (needs Xdebug/PCOV)
 ```

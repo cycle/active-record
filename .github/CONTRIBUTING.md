@@ -21,7 +21,6 @@ We appreciate your interest in contributing. This guide will help you get starte
 * [Commit Message Guidelines](#-commit-message-guidelines)
 * [PHAR Dependencies](#-phar-dependencies)
 * [Coding Standards](#-coding-standards)
-  * [Composer Normalization](#-composer-normalization)
   * [Yaml Lint](#-yaml-lint)
   * [Action Lint](#-action-lint)
   * [Markdown Lint](#-markdown-lint)
@@ -212,16 +211,6 @@ git commit -am 'fix: something has been fixed'
 ## 🔍 Coding Standards
 
 We enforce coding standards to maintain high code quality and readability. Here's a list of tools we use:
-
-### → Composer Normalization
-
-We use [`ergebnis/composer-normalize`](https://github.com/ergebnis/composer-normalize) to normalize `composer.json`.
-
-Use:
-
-```bash
-make lint-composer
-```
 
 ### → Yaml Lint
 
