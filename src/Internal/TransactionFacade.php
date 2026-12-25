@@ -69,6 +69,16 @@ final class TransactionFacade
         callable $callback,
         TransactionMode $mode = TransactionMode::OpenNew,
     ): mixed {
+        if ($mode === TransactionMode::Exclusive) {
+            foreach (Facade::getDatabaseManager()->getDatabases() as $database) {
+                if ($database->getDriver()->getTransactionLevel() !== 0) {
+                    throw new TransactionException(
+                        'An exclusive transaction cannot be started while another transaction is already open.',
+                    );
+                }
+            }
+        }
+
         $runner = self::getRunner($mode);
 
         $previous = self::$em;
@@ -137,7 +147,7 @@ final class TransactionFacade
         return match ($mode) {
             TransactionMode::Ignore => Runner::outerTransaction(strict: false),
             TransactionMode::Current => Runner::outerTransaction(strict: true),
-            TransactionMode::OpenNew => Runner::innerTransaction(),
+            TransactionMode::OpenNew, TransactionMode::Exclusive => Runner::innerTransaction(),
         };
     }
 }
