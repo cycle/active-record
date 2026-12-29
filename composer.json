@@ -1,8 +1,7 @@
 {
     "name": "cycle/active-record",
-    "description": "Provides a simple way to work with your database using Active Record pattern and Cycle ORM",
-    "license": "MIT",
     "type": "library",
+    "description": "Provides a simple way to work with your database using Active Record pattern and Cycle ORM",
     "keywords": [
         "cycle",
         "orm",
@@ -12,6 +11,8 @@
         "model",
         "activerecord"
     ],
+    "homepage": "https://cycle-orm.dev",
+    "license": "MIT",
     "authors": [
         {
             "name": "Aleksei Gagarin",
@@ -22,11 +23,12 @@
             "email": "the@wayof.dev"
         }
     ],
-    "homepage": "https://cycle-orm.dev",
     "support": {
         "issues": "https://github.com/cycle/active-record/issues",
         "source": "https://github.com/cycle/active-record",
-        "security": "https://github.com/cycle/active-record/blob/1.x/.github/SECURITY.md"
+        "docs": "https://cycle-orm.dev/docs/active-record-introduction",
+        "chat": "https://discord.gg/spiralphp",
+        "security": "https://github.com/cycle/.github/blob/main/.github/SECURITY.md"
     },
     "funding": [
         {
