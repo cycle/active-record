@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Cycle\Tests\Stub\Repository;
 
 use Cycle\ActiveRecord\Repository\ActiveRepository;
-use Cycle\Database\Injection\Fragment;
 use Cycle\ORM\ORMInterface;
 use Cycle\Tests\Stub\Entity\User;
 use Cycle\Tests\Stub\Query\UserQuery;
@@ -29,6 +28,6 @@ final class RepositoryWithActiveQuery extends ActiveRepository
 
     public function withNameStartLetter(string $letter): static
     {
-        return $this->with($this->select()->where(new Fragment('SUBSTRING(name, 1, 1) = ?', $letter)));
+        return $this->with($this->select()->where('name', 'like', $letter . '%'));
     }
 }
