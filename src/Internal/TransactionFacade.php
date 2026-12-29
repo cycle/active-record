@@ -21,9 +21,6 @@ final class TransactionFacade
 {
     private static ?EntityManagerInterface $em = null;
 
-    /**
-     * @psalm-external-mutation-free
-     */
     public static function getEntityManager(): ?EntityManagerInterface
     {
         return self::$em;
@@ -91,13 +88,12 @@ final class TransactionFacade
      *
      * @throws TransactionException
      * @throws \Throwable
-     *
-     * @psalm-suppress MixedReturnStatement The transaction callback yields a value Psalm cannot narrow.
      */
     public static function transact(
         callable $callback,
         ?string $entity,
     ): mixed {
+        /** @psalm-suppress MixedReturnStatement Injector::invoke() returns mixed, so the callback result loses its type. */
         return Facade::getTransaction()->transact(
             callback: static function (EntityManagerInterface $em, DatabaseInterface $db) use ($callback): mixed {
                 $previous = self::$em;

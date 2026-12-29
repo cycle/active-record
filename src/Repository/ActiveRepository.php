@@ -53,12 +53,16 @@ class ActiveRepository
      *
      * @note Limit of 1 will be added to the query.
      *
-     * @param string|int|non-empty-list<string|int>|non-empty-array<non-empty-string, string|int>|object $id
+     * @param string|int|object|non-empty-array<array-key, string|int|object> $id
      *
      * @return TEntity|null
      */
     public function findByPK(mixed $id): ?object
     {
+        /**
+         * @psalm-suppress PossiblyInvalidArgument Select::wherePK() declares list<string|int>, but takes
+         *     a composite key by field name or with object values.
+         */
         return $this->select()->wherePK($id)->fetchOne();
     }
 
@@ -92,7 +96,6 @@ class ActiveRepository
      * This method does not modify the current repository instance, but returns a new one.
      * It is useful for performing row-level locking in a transaction.
      *
-     * @return $this
      * @mutation-free
      */
     public function forUpdate(): static
@@ -114,13 +117,15 @@ class ActiveRepository
      */
     final public function select(): Select
     {
+        /**
+         * @psalm-suppress ImpureMethodCall Select::__clone() mutates only the new copy, but cycle/orm does not
+         *     declare it pure.
+         */
         return clone $this->select;
     }
 
     /**
      * @param Select<TEntity> $select
-     *
-     * @return $this
      */
     final protected function with(Select $select): static
     {

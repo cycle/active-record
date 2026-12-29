@@ -13,13 +13,12 @@
     errorLevel="1"
     resolveFromConfigFile="false"
     findUnusedBaselineEntry="true"
-    findUnusedCode="true"
+    findUnusedPsalmSuppress="true"
+    findUnusedCode="false"
     findUnusedVariablesAndParams="true"
     strictBinaryOperands="true"
 >
     <issueHandlers>
-        <PossiblyUnusedMethod errorLevel="suppress" />
-        <UnusedClass errorLevel="suppress" />
         <!-- Making public classes final would break BC for users who extend them -->
         <ClassMustBeFinal errorLevel="suppress" />
     </issueHandlers>
@@ -32,4 +31,16 @@
     <stubs>
         <file name="resources/stubs.php"/>
     </stubs>
+    <forbiddenFunctions>
+        <function name="dd"/>
+        <function name="dump"/>
+        <function name="exit"/>
+        <function name="die"/>
+        <function name="var_dump"/>
+        <function name="echo"/>
+        <function name="print"/>
+        <function name="trap"/>
+        <function name="td"/>
+        <function name="tr"/>
+    </forbiddenFunctions>
 </psalm>
