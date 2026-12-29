@@ -7,8 +7,13 @@ on:  # yamllint disable-line rule:truthy
       - 'tests/**'
       - 'vendor-bin/code-style/.php-cs-fixer.dist.php'
       - 'rector.php'
+      - 'vendor-bin/rector/**'
 
 name: ⚙️ Refactoring
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -17,9 +22,6 @@ jobs:
   refactoring:
     timeout-minutes: 4
     runs-on: ${{ matrix.os }}
-    concurrency:
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-      group: refactoring-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
     strategy:
       fail-fast: true
       matrix:
@@ -31,7 +33,7 @@ jobs:
           - highest
     steps:
       - name: 📦 Check out the codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -47,9 +49,12 @@ jobs:
         run: composer validate --ansi --strict
 
       - name: 📥 Install dependencies with composer
-        uses: ramsey/composer-install@v3
+        uses: ramsey/composer-install@v4
         with:
           dependency-versions: "${{ matrix.dependencies }}"
+
+      - name: 📥 Install Rector
+        run: composer bin rector install --no-interaction --no-progress
 
       - name: ⚙️ Run automated refactoring with rector/rector
         run: composer refactor:ci
