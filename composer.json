@@ -47,7 +47,7 @@
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.9",
         "buggregator/trap": "^1.20",
-        "cycle/testing": "^1.0",
+        "cycle/testing": "^1.1",
         "cycle/entity-behavior": "^1.8",
         "illuminate/support": "^12 || ^13",
         "llm/skills": "^1.20",
@@ -135,6 +135,10 @@
         "test": "testo",
         "test:unit": "testo --suite=Unit",
         "test:sqlite": "testo --suite=Feature/SQLite --suite=Acceptance/SQLite --suite=Regression/SQLite",
+        "test:firebird": [
+            "@putenv DB_DRIVERS=firebird",
+            "testo --suite=Feature/Firebird --suite=Acceptance/Firebird --suite=Regression/Firebird"
+        ],
         "test:mariadb": [
             "@putenv DB_DRIVERS=mariadb",
             "testo --suite=Feature/MariaDB --suite=Acceptance/MariaDB --suite=Regression/MariaDB"
