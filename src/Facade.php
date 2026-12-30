@@ -21,9 +21,6 @@ final class Facade
     private static ?DatabaseManager $dbal = null;
     private static ?Transaction $transaction = null;
 
-    /**
-     * @psalm-external-mutation-free
-     */
     public static function setContainer(ContainerInterface $container): void
     {
         self::$container = $container;
@@ -53,9 +50,6 @@ final class Facade
         return self::$transaction ??= self::getFromContainer(Transaction::class);
     }
 
-    /**
-     * @psalm-external-mutation-free
-     */
     public static function reset(): void
     {
         self::$orm = null;

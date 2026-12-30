@@ -9,9 +9,6 @@ use Illuminate\Support\ServiceProvider;
 
 final class ActiveRecordProvider extends ServiceProvider
 {
-    /**
-     * @psalm-external-mutation-free
-     */
     #[\Override]
     public function register(): void
     {
