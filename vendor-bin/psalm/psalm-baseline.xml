@@ -5,11 +5,6 @@
       <code><![CDATA[self::$container->get($class)]]></code>
     </MixedReturnStatement>
   </file>
-  <file src="src/Internal/TransactionFacade.php">
-    <UnhandledMatchCondition>
-      <code><![CDATA[$mode]]></code>
-    </UnhandledMatchCondition>
-  </file>
   <file src="src/Repository/ActiveRepository.php">
     <InvalidTemplateParam>
       <code><![CDATA[Select<TEntity>]]></code>

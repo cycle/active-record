@@ -230,6 +230,38 @@ final class ActiveRecordTest extends OrmTestCase
     }
 
     #[Isolate(Isolation::None)]
+    public function groupActionsInExclusiveModeOutsideTransactionSucceeds(): void
+    {
+        $user = ActiveRecord::groupActions(static function (): User {
+            $user = new User('ExclusiveUser');
+            $user->save();
+            return $user;
+        }, TransactionMode::Exclusive);
+
+        try {
+            Assert::notNull(User::query()->where('name', 'ExclusiveUser')->fetchOne());
+        } finally {
+            ActiveRecord::groupActions(static fn(): bool => $user->delete(), TransactionMode::Ignore);
+        }
+
+        Assert::same($this->database->getDriver()->getTransactionLevel(), 0);
+    }
+
+    #[Isolate(Isolation::None)]
+    public function groupActionsInExclusiveModeInsideTransactionThrows(): never
+    {
+        $this->database->begin();
+        try {
+            Expect::exception(TransactionException::class)
+                ->withMessageContaining('exclusive');
+
+            ActiveRecord::groupActions(static fn(): bool => true, TransactionMode::Exclusive);
+        } finally {
+            $this->database->rollback();
+        }
+    }
+
+    #[Isolate(Isolation::None)]
     public function groupActionsInIgnoreModeOutsideTransactionSucceeds(): void
     {
         # Two separate groups: saving and deleting in one group cancel out and run no command at all.
