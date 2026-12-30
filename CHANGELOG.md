@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.2](https://github.com/cycle/active-record/compare/v1.2.1...v1.2.2) (2026-12-30)
+
+
+### Documentation
+
+* drop the public issue step from the security policy ([5d8ce4d](https://github.com/cycle/active-record/commit/5d8ce4dd3eadab6f6c41ff6d8c810f06e0e196d1))
+
+
+### Code Refactoring
+
+* fix Psalm 7.58 issues and shrink the baseline ([#75](https://github.com/cycle/active-record/issues/75)) ([6ffe38e](https://github.com/cycle/active-record/commit/6ffe38e5f76574fa1192309f259d8e60dc4daec5))
+
 ## [1.2.1](https://github.com/cycle/active-record/compare/v1.2.0...v1.2.1) (2026-11-21)
 
 
