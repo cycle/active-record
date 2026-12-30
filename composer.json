@@ -1,8 +1,7 @@
 {
     "name": "cycle/active-record",
-    "description": "Provides a simple way to work with your database using Active Record pattern and Cycle ORM",
-    "license": "MIT",
     "type": "library",
+    "description": "Provides a simple way to work with your database using Active Record pattern and Cycle ORM",
     "keywords": [
         "cycle",
         "orm",
@@ -12,6 +11,8 @@
         "model",
         "activerecord"
     ],
+    "homepage": "https://cycle-orm.dev",
+    "license": "MIT",
     "authors": [
         {
             "name": "Aleksei Gagarin",
@@ -22,11 +23,12 @@
             "email": "the@wayof.dev"
         }
     ],
-    "homepage": "https://cycle-orm.dev",
     "support": {
         "issues": "https://github.com/cycle/active-record/issues",
         "source": "https://github.com/cycle/active-record",
-        "security": "https://github.com/cycle/active-record/blob/1.x/.github/SECURITY.md"
+        "docs": "https://cycle-orm.dev/docs/active-record-introduction",
+        "chat": "https://discord.gg/spiralphp",
+        "security": "https://github.com/cycle/.github/blob/main/.github/SECURITY.md"
     },
     "funding": [
         {
@@ -36,7 +38,7 @@
     ],
     "require": {
         "php": ">=8.2",
-        "cycle/database": "^2.24",
+        "cycle/database": "^2.25",
         "cycle/orm": "^2.19",
         "cycle/transaction": "^1.1.1",
         "psr/container": "^2.0.2",
@@ -49,7 +51,6 @@
         "cycle/entity-behavior": "^1.8",
         "illuminate/support": "^12 || ^13",
         "llm/skills": "^1.20",
-        "rector/rector": "^2.8",
         "roxblnfk/unpoly": "^1.8",
         "spiral/boot": "^3.18",
         "spiral/cycle-bridge": "^2.13",
@@ -120,6 +121,12 @@
             "@putenv DB_DRIVERS=sqlite",
             "infection --ansi --configuration=infection.json --logger-github --threads=max --show-mutations=0"
         ],
+        "infect:ci-diff": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv XDEBUG_MODE=coverage",
+            "@putenv DB_DRIVERS=sqlite",
+            "infection --ansi --configuration=infection.json --logger-github --threads=max --show-mutations=0 --git-diff-lines --ignore-msi-with-no-mutations"
+        ],
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml --show-info=true",
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
@@ -133,6 +140,10 @@
             "testo --suite=Feature/MariaDB --suite=Acceptance/MariaDB --suite=Regression/MariaDB"
         ],
         "test:mysql": "testo --suite=Feature/MySQL --suite=Acceptance/MySQL --suite=Regression/MySQL",
+        "test:oracle": [
+            "@putenv DB_DRIVERS=oracle",
+            "testo --suite=Feature/Oracle --suite=Acceptance/Oracle --suite=Regression/Oracle"
+        ],
         "test:postgres": "testo --suite=Feature/Postgres --suite=Acceptance/Postgres --suite=Regression/Postgres",
         "test:sqlserver": "testo --suite=Feature/SQLServer --suite=Acceptance/SQLServer --suite=Regression/SQLServer",
         "test:cc": [
@@ -143,6 +154,7 @@
     },
     "scripts-descriptions": {
         "infect": "Run mutation testing with Infection (install it first: composer bin infection install)",
-        "infect:ci": "Run mutation testing in CI: GitHub annotations and the MSI thresholds"
+        "infect:ci": "Run mutation testing in CI: GitHub annotations and the MSI thresholds",
+        "infect:ci-diff": "Run mutation testing in a pull request on the changed lines only"
     }
 }

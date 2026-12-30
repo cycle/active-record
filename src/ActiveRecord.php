@@ -28,7 +28,9 @@ abstract class ActiveRecord
      */
     final public static function tableName(): string
     {
-        return static::getOrm()->getSchema()->define(static::class, SchemaInterface::TABLE);
+        /** @var non-empty-string $table */
+        $table = static::getOrm()->getSchema()->define(static::class, SchemaInterface::TABLE);
+        return $table;
     }
 
     /**
@@ -57,9 +59,15 @@ abstract class ActiveRecord
 
     /**
      * Find a single record based on the given primary key.
+     *
+     * @param string|int|object|non-empty-array<array-key, string|int|object> $primaryKey
      */
     final public static function findByPK(mixed $primaryKey): ?static
     {
+        /**
+         * @psalm-suppress PossiblyInvalidArgument Select::wherePK() declares list<string|int>, but takes
+         *     a composite key by field name or with object values.
+         */
         return static::query()->wherePK($primaryKey)->fetchOne();
     }
 

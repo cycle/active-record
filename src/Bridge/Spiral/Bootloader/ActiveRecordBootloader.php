@@ -24,9 +24,6 @@ final class ActiveRecordBootloader extends Bootloader
         ];
     }
 
-    /**
-     * @psalm-external-mutation-free
-     */
     public function init(ContainerInterface $container): void
     {
         Facade::setContainer($container);
